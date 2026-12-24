@@ -1069,6 +1069,7 @@
           </div>
           <button class="gold-btn" id="spinBtn" type="button">Spin the Wheel! 🎉</button>
           <div id="wheelResult"></div>
+          <button class="hdr-pill music" id="copyPrizeBtn" type="button" style="display:none;">📋 Copy &amp; Send to Your Khadush</button>
         </div>
       </section>
 
@@ -1079,18 +1080,18 @@
           <div class="wax-seal">♥</div>
           <div style="font-family:'Fredoka',sans-serif;font-size:1.15rem;color:#0d2118;">Tap to Open Your Letter</div>
           <div class="letter-body">
-              My Dearest Sona,<br /><br />
-              Merry Christmas, my love! If I could wrap up the whole world and put it under your tree tonight, I still
-              don’t think it would come close to how happy you make me.<br /><br />
-              Even with all these miles between us, you are somehow always right here — in my favorite songs, in my
-              quiet smiles, in every random thought I have throughout the day. Your laugh is genuinely my favorite sound,
-              and talking to you feels like coming home after the longest day.<br /><br />
-              I love the way you care, the way you tease me, and how even on my "khadush" days you still know how to
-              melt my heart in two seconds. Counting down every single day until there are no more screens between us —
-              just real-life coffee dates, holding your hand, and giving you the longest, tightest hug.<br /><br />
-              Thank you for being you, and for being mine. I’m so lucky to have you, Sona.<br /><br />
-              Forever &amp; always yours,<br />
-              <strong>Your Khadush ❤️</strong>
+        My Dearest Sona,<br /><br />
+        Merry Christmas, my love! If I could wrap up the whole world and put it under your tree tonight, I still
+        don’t think it would come close to how happy you make me.<br /><br />
+        Even with all these miles between us, you are somehow always right here — in my favorite songs, in my
+        quiet smiles, in every random thought I have throughout the day. Your laugh is genuinely my favorite sound,
+        and talking to you feels like coming home after the longest day.<br /><br />
+        I love the way you care, the way you tease me, and how even on my "khadush" days you still know how to
+        melt my heart in two seconds. Counting down every single day until there are no more screens between us —
+        just real-life coffee dates, holding your hand, and giving you the longest, tightest hug.<br /><br />
+        Thank you for being you, and for being mine. I’m so lucky to have you, Sona.<br /><br />
+        Forever &amp; always yours,<br />
+    <strong>Your Khadush ❤️</strong>
           </div>
         </div>
         <div class="polaroid-grid" id="polaroidGrid"></div>
@@ -1432,6 +1433,7 @@
       if (spinning) return;
       spinning = true;
       document.getElementById('wheelResult').textContent = 'Spinning... ✨';
+      document.getElementById('copyPrizeBtn').style.display = 'none';
       let vel = 0.35 + Math.random() * 0.25;
       (function tick() {
         wheelAngle += vel;
@@ -1441,7 +1443,18 @@
         else {
           spinning = false;
           const idx = Math.floor((((Math.PI * 1.5) - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) / ((Math.PI * 2) / prizes.length));
-          document.getElementById('wheelResult').textContent = 'You won: ' + prizes[idx] + '! ❤️';
+          const prize = prizes[idx];
+          document.getElementById('wheelResult').textContent = 'You won: ' + prize + '! ❤️';
+          const copyBtn = document.getElementById('copyPrizeBtn');
+          copyBtn.style.display = 'inline-flex';
+          copyBtn.onclick = () => {
+            const msg = `Hey Khadush! I spun the Christmas wheel and won: "${prize}"! ❤️`;
+            navigator.clipboard?.writeText(msg).then(() => {
+              showToast('Copied! Now send this to your Khadush 💌');
+            }).catch(() => {
+              showToast('Copy this & send to your Khadush: ' + prize);
+            });
+          };
           playTone(880, 0.3, 0.06);
           spawnHearts(window.innerWidth / 2, window.innerHeight / 2, 8);
         }
